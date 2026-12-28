@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production build output
+client/dist/
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Desktop launcher runtime files
+desktop-launcher/*.log
+desktop-launcher/server.pid
+
+# Temporary runtime logs
+server/data/sim-log.json
+server/data/chats.json
+server/data/tokenUsage.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

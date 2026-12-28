@@ -1,0 +1,32 @@
+[
+  {
+    "id": "auto-daily-standup",
+    "name": "Daily Standup Summary",
+    "type": "daily_standup",
+    "prompt": "Summarize team status, running projects, and top priorities for Manish Maurya.",
+    "targetProject": "",
+    "assigneeId": "dev-ananya",
+    "mode": "manual",
+    "intervalMinutes": 1440,
+    "enabled": true,
+    "lastRunAt": null,
+    "lastStatus": "idle",
+    "lastSummary": "",
+    "runs": []
+  },
+  {
+    "id": "auto-workspace-scan",
+    "name": "Workspace Health Scan",
+    "type": "workspace_scan",
+    "prompt": "Scan all projects in the workspace for missing packages or git changes.",
+    "targetProject": "",
+    "assigneeId": "dev-vikram",
+    "mode": "interval",
+    "intervalMinutes": 60,
+    "enabled": false,
+    "lastRunAt": null,
+    "lastStatus": "idle",
+    "lastSummary": "",
+    "runs": []
+  }
+]

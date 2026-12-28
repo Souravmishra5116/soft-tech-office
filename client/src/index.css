@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface-bg: #f4f7fb;
+  --surface-card: #ffffff;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #cbd5e1;
+  --brand-accent: #2563eb;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--brand-accent);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --surface-bg: #070b14;
+  --surface-card: #0f172a;
+  --scrollbar-thumb: #334155;
+  --brand-accent: #3b82f6;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    @apply text-slate-900 dark:text-slate-100 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+/* Prevent scroll chaining under native modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(2, 6, 23, 0.58);
+  backdrop-filter: blur(8px);
+}
+dialog[open] {
+  animation: dialog-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  .st-card {
+    @apply rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/90 shadow-soft backdrop-blur-sm;
+  }
+
+  .st-glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-slate-700/60 shadow-elevated;
+  }
+
+  .st-input {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500/70 focus:ring-4 focus:ring-blue-500/10 transition;
+  }
+
+  .st-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-xs font-semibold shadow-glow active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .st-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .st-page-bg {
+    background-image:
+      radial-gradient(650px circle at 12% 0%, rgba(59, 130, 246, 0.08), transparent 60%),
+      radial-gradient(500px circle at 92% 8%, rgba(14, 165, 233, 0.07), transparent 55%);
+  }
+
+  .dark .st-page-bg {
+    background-image:
+      radial-gradient(650px circle at 12% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+      radial-gradient(500px circle at 92% 8%, rgba(56, 189, 248, 0.09), transparent 55%);
+  }
+
+  .st-ai-border {
+    background-size: 200% 200%;
+    background-image: linear-gradient(120deg, rgba(37, 99, 235, 0.25), rgba(14, 165, 233, 0.25), rgba(139, 92, 246, 0.25), rgba(37, 99, 235, 0.25));
+    animation: shimmer-slow 7s ease infinite;
+  }
+}
+
+/* Scrollbar fallback for older WebKit/Blink engines without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out both;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
